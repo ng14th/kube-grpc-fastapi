@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: # name of deployment
+  name: webauth
+spec: # spec of deployment
+  replicas: 2
+  selector: # selector of deployment
+    matchLabels:
+      app: webauth
+  template: # template of deployment
+    metadata: # metadata of template
+      labels:
+        app: webauth
+    spec: # spec of template
+      containers:
+        - name: webauth
+          image: nguyennt63/webauth-image:latest
+          ports:
+            - containerPort: 8001

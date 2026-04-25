@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package user_grpc;
+
+// ── Request
+
+message CreateUserRequest {
+  string username = 1;
+  string email = 2;
+}

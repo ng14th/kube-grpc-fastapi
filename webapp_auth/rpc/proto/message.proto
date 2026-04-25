@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package message_grpc;
+
+// ── Request / Reply ───────────────────────────────────────────────
+
+message MessageSendRequest {
+  string message = 1;
+}
+
+message MessageReply {
+  string message_reply = 1;
+}
+
+// ── Service ───────────────────────────────────────────────────────
+
+service CoreMessageService {
+  rpc CoreMessage (MessageSendRequest) returns (MessageReply);
+}

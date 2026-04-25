@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package user_grpc;
+
+import "user/create_user.proto";
+import "user/update_user.proto";
+
+message UserResponse {
+  string message_reply = 1;
+}
+
+// ── Service ───────────────────────────────────────────────────────
+
+service UserService {
+  rpc CreateUser (CreateUserRequest) returns (UserResponse);
+  rpc UpdateUser (UpdateUserRequest) returns (UserResponse);
+}
